@@ -312,7 +312,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /* Everything is fine.
        We open the visitor's email app with the message already written.
        Change myEmailAddress to YOUR real email address. */
-    var myEmailAddress = "your.email@example.com";
+    var myEmailAddress = "rani.junwalcse2024@indoreinstitute.com";
     var emailSubject = "Portfolio message from " + nameValue;
     var emailBody = messageValue + "\n\nFrom: " + nameValue + " (" + emailValue + ")";
 
