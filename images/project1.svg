@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="380" fill="url(#g)"/>
+  <rect x="255" y="110" width="90" height="160" rx="14" fill="none" stroke="#fff" stroke-width="8" transform="rotate(-30 300 190)"/>
+  <line x1="300" y1="110" x2="300" y2="270" stroke="#fff" stroke-width="8" transform="rotate(-30 300 190)"/>
+  <text x="300" y="335" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#fff" text-anchor="middle">Medicine Expiry Exchange</text>
+</svg>

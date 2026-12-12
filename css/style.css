@@ -1,0 +1,1114 @@
+/* ==============================================================
+   STYLE.CSS  -  the design of the portfolio
+   Sections in this file:
+   1.  Colours and basic settings (variables)
+   2.  Reset and general styles
+   3.  Buttons
+   4.  Header and navigation
+   5.  Hero (home) section
+   6.  General section styles
+   7.  About section
+   8.  Skills section
+   9.  Projects section
+   10. Education section
+   11. Achievements section
+   12. Contact section
+   13. Footer and back-to-top button
+   14. Scroll reveal animation
+   15. Responsive design (tablet and mobile)
+   ============================================================== */
+
+
+/* ------------------------------------------------------------
+   1. COLOURS AND BASIC SETTINGS
+   Variables let us change a colour in ONE place.
+   Use them like this:  color: var(--text);
+   ------------------------------------------------------------ */
+:root {
+  --bg: #000000;                 /* page background (black) */
+  --bg-alt: #0b0b14;             /* slightly lighter background for alternate sections */
+  --card: #12121c;               /* card background */
+  --text: #f1f1f7;               /* main text colour */
+  --muted: #a3a3bd;              /* softer text colour */
+  --border: rgba(255, 255, 255, 0.09);
+  --purple: #8b5cf6;
+  --blue: #3b82f6;
+  --gradient: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --nav-bg: rgba(0, 0, 0, 0.75);
+}
+
+/* Light mode: when <body> has the class "light-mode", these colours replace the dark ones */
+body.light-mode {
+  --bg: #f6f6fb;
+  --bg-alt: #ececf6;
+  --card: #ffffff;
+  --text: #1a1a2e;
+  --muted: #5c5c78;
+  --border: rgba(0, 0, 0, 0.1);
+  --shadow: 0 10px 30px rgba(80, 80, 140, 0.15);
+  --nav-bg: rgba(246, 246, 251, 0.85);
+}
+
+
+/* ------------------------------------------------------------
+   2. RESET AND GENERAL STYLES
+   ------------------------------------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* padding and border are included in the width */
+}
+
+html {
+  scroll-behavior: smooth;  /* smooth scrolling for anchor links */
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* .container keeps the content centred and not too wide */
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* Text with the purple-blue gradient colour */
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+
+/* ------------------------------------------------------------
+   3. BUTTONS
+   ------------------------------------------------------------ */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+/* Filled gradient button */
+.btn-primary {
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(59, 130, 246, 0.5);
+}
+
+/* Button with only a border */
+.btn-outline {
+  border-color: var(--purple);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* Small button (used on project cards) */
+.btn-small {
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  background: var(--gradient);
+  color: #ffffff;
+}
+
+.btn-small:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+}
+
+
+/* ------------------------------------------------------------
+   4. HEADER AND NAVIGATION
+   ------------------------------------------------------------ */
+.header {
+  position: fixed;          /* stays at the top while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* JavaScript adds this class when the page is scrolled */
+.header.scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.logo span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 4px 0;
+  transition: color 0.3s ease;
+}
+
+/* The little line under the link */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--gradient);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Dark / light mode button */
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1);
+  border-color: var(--purple);
+}
+
+/* Hamburger menu button (hidden on big screens) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--text);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* When the menu is open, the three lines turn into an "X" */
+.menu-toggle.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ------------------------------------------------------------
+   5. HERO (HOME) SECTION
+   ------------------------------------------------------------ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 110px 0 60px;
+  overflow: hidden;
+}
+
+/* Glowing background circles */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+  z-index: 0;
+  animation: floatGlow 8s ease-in-out infinite alternate;
+}
+
+.glow-purple {
+  width: 380px;
+  height: 380px;
+  background: var(--purple);
+  top: 5%;
+  left: -100px;
+}
+
+.glow-blue {
+  width: 380px;
+  height: 380px;
+  background: var(--blue);
+  bottom: 0;
+  right: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes floatGlow {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(40px) scale(1.1); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-greeting {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.hero-name {
+  font-size: 3.4rem;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.hero-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.hero-typing {
+  font-size: 1.15rem;
+  color: var(--purple);
+  min-height: 34px;          /* keeps the space reserved while typing */
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+/* The blinking cursor after the typed text */
+.cursor {
+  animation: blink 0.8s infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 50%   { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 540px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+/* Social icons */
+.social-icons {
+  display: flex;
+  gap: 14px;
+}
+
+.social-icons a {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.social-icons a svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-icons a:hover {
+  background: var(--gradient);
+  color: #ffffff;
+  transform: translateY(-5px);
+  border-color: transparent;
+}
+
+/* Profile picture with a gradient ring */
+.hero-image {
+  flex: 0 0 auto;
+}
+
+.profile-ring {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  padding: 6px;
+  background: var(--gradient);
+  box-shadow: 0 0 60px rgba(139, 92, 246, 0.45);
+  animation: floatImage 4s ease-in-out infinite alternate;
+}
+
+.profile-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--card);
+}
+
+@keyframes floatImage {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-16px); }
+}
+
+
+/* ------------------------------------------------------------
+   6. GENERAL SECTION STYLES
+   ------------------------------------------------------------ */
+.section {
+  padding: 90px 0;
+}
+
+/* Alternate sections get a slightly different background */
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 50px;
+}
+
+/* Makes sure the fixed header does not cover the section title when we scroll */
+section {
+  scroll-margin-top: 70px;
+}
+
+
+/* ------------------------------------------------------------
+   7. ABOUT SECTION
+   ------------------------------------------------------------ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about-text p {
+  color: var(--muted);
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.about-text strong {
+  color: var(--text);
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.mini-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mini-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+  box-shadow: var(--shadow);
+}
+
+.mini-card h3 {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.mini-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+
+/* ------------------------------------------------------------
+   8. SKILLS SECTION
+   ------------------------------------------------------------ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--purple);
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.25);
+}
+
+.skill-icon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.skill-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+/* The grey bar behind the coloured bar */
+.skill-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 10px;
+  background: var(--border);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+/* The coloured bar. It starts at 0 and grows when the card becomes visible */
+.skill-bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--gradient);
+  transition: width 1.4s ease 0.3s;
+}
+
+.skill-card.visible .skill-bar-fill {
+  width: var(--level);
+}
+
+.skill-level {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+
+/* ------------------------------------------------------------
+   9. PROJECTS SECTION
+   ------------------------------------------------------------ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translateY(-10px);
+  border-color: var(--purple);
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.3);
+  outline: none;
+}
+
+.project-image {
+  overflow: hidden;
+  height: 190px;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* The image zooms in a little on hover */
+.project-card:hover .project-image img {
+  transform: scale(1.1);
+}
+
+.project-body {
+  padding: 24px;
+}
+
+.project-body h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.project-body p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tech-tags span {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--purple);
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Extra details: hidden at first (height 0) */
+.project-details {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease;
+}
+
+.project-details ul {
+  list-style: disc;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.project-details li {
+  margin-bottom: 6px;
+}
+
+/* JavaScript adds the class "expanded" when the card is clicked */
+.project-card.expanded .project-details {
+  max-height: 200px;
+  opacity: 1;
+  margin-bottom: 16px;
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.click-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+
+/* ------------------------------------------------------------
+   10. EDUCATION SECTION
+   ------------------------------------------------------------ */
+.education-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--purple);
+  border-radius: 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.education-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.education-icon {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border-radius: 50%;
+  background: var(--gradient);
+}
+
+.education-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.education-college {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.education-year {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+
+/* ------------------------------------------------------------
+   11. ACHIEVEMENTS SECTION
+   ------------------------------------------------------------ */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
+}
+
+.achievement-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px 26px;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--blue);
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.25);
+}
+
+.achievement-icon {
+  font-size: 2.6rem;
+  margin-bottom: 12px;
+}
+
+.achievement-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.achievement-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+
+/* ------------------------------------------------------------
+   12. CONTACT SECTION
+   ------------------------------------------------------------ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-item:hover {
+  transform: translateX(8px);
+  border-color: var(--purple);
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.contact-item a {
+  font-weight: 600;
+  word-break: break-word;
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: var(--purple);
+}
+
+.contact-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+/* Red border when a field has a mistake (class added by JavaScript) */
+.form-group input.error,
+.form-group textarea.error {
+  border-color: #ef4444;
+}
+
+.form-status {
+  margin-top: 16px;
+  font-weight: 500;
+  min-height: 24px;
+}
+
+.form-status.success { color: #22c55e; }
+.form-status.error   { color: #ef4444; }
+
+
+/* ------------------------------------------------------------
+   13. FOOTER AND BACK-TO-TOP BUTTON
+   ------------------------------------------------------------ */
+.footer {
+  text-align: center;
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.footer-small {
+  font-size: 0.85rem;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
+  /* hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  z-index: 999;
+}
+
+/* JavaScript adds "show" after scrolling down */
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  transform: translateY(-5px);
+}
+
+
+/* ------------------------------------------------------------
+   14. SCROLL REVEAL ANIMATION
+   Elements with class "reveal" start invisible and slightly lower.
+   JavaScript adds "visible" when they enter the screen.
+   ------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ------------------------------------------------------------
+   15. RESPONSIVE DESIGN
+   @media rules apply only when the screen is smaller than a size.
+   ------------------------------------------------------------ */
+
+/* Tablets and small laptops */
+@media (max-width: 992px) {
+  .hero-name {
+    font-size: 2.8rem;
+  }
+
+  .profile-ring {
+    width: 280px;
+    height: 280px;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile phones (menu becomes a hamburger) */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* The links become a dropdown panel under the header */
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  /* JavaScript adds "open" when the hamburger is clicked */
+  .nav-links.open {
+    max-height: 420px;
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 14px 0;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  /* On mobile the picture goes on top of the text */
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 36px;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons,
+  .social-icons {
+    justify-content: center;
+  }
+
+  .hero-name {
+    font-size: 2.3rem;
+  }
+
+  .hero-title {
+    font-size: 1.3rem;
+  }
+
+  .profile-ring {
+    width: 240px;
+    height: 240px;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .education-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-name {
+    font-size: 2rem;
+  }
+
+  .contact-form {
+    padding: 22px;
+  }
+
+  .btn {
+    padding: 11px 22px;
+  }
+}
